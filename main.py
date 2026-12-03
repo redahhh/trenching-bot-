@@ -64,7 +64,7 @@ auto_trade = False
 lock = asyncio.Lock()
 
 app = FastAPI(title="CREZ TRENCH AI", version="5.0")
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+app.mount("/static", StaticFiles(directory="."), name="static")
 
 def db():
     c = sqlite3.connect(DB)
@@ -306,7 +306,7 @@ async def startup():
 
 @app.get("/", response_class=HTMLResponse)
 async def home():
-    return Path("app/static/index.html").read_text(encoding="utf-8")
+    return Path("index.html").read_text(encoding="utf-8")
 
 @app.get("/api/status")
 async def status():
